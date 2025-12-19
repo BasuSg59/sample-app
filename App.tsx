@@ -17,7 +17,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import analytics from '@react-native-firebase/analytics';
+import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 // import { customAppEvent } from './src/analytics/customAppEvent';
 import { customAppEvent } from './src/events/appEvent';
 
@@ -40,9 +40,11 @@ function AppContent() {
       <Button
         title="Add To Basket"
         onPress={async () =>
-          await analytics().logEvent('sign_up', {
-            email: 'abc@gmail.com',
-            userName: 'abc',
+          await logEvent(getAnalytics(), 'basket', {
+            id: 3745092,
+            item: 'mens grey t-shirt',
+            description: 'round neck, long sleeved',
+            size: 'L',
           })
         }
       />
